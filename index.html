@@ -3,303 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОАП: Решения задач к экзамену | Sirius LMS</title>
+<title>ОАП: Задачи к экзамену — решения | Sirius LMS</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --moodle-blue: #0f6cbf;
-    --moodle-blue-dark: #0a4a8f;
-    --moodle-blue-light: #e8f1fb;
-    --moodle-header: #0a3d6b;
-    --moodle-nav: #17375e;
-    --moodle-orange: #f98012;
-    --bg: #f3f3f3;
-    --card: #ffffff;
-    --border: #dee2e6;
-    --text: #333;
-    --text-muted: #6c757d;
-    --tag-bg: #e8f1fb;
-    --tag-text: #0a4a8f;
-    --green: #28a745;
-    --copy-hover: #0a4a8f;
+    --teal: #009b8d;
+    --teal-dark: #007a6e;
+    --teal-light: #e6f7f6;
+    --teal-border: #b2e0dc;
+    --orange: #f5a623;
+    --bg: #f5f6f7;
+    --white: #ffffff;
+    --border: #e0e0e0;
+    --text: #333333;
+    --text-muted: #666666;
+    --text-light: #999999;
+    --link: #009b8d;
+    --code-bg: #0b0e17;
+    --code-text: #abb2bf;
+    --green: #2e7d32;
+    --shadow: 0 1px 3px rgba(0,0,0,.08);
   }
 
   body {
-    font-family: 'PT Sans', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
+    min-height: 100vh;
   }
 
-  /* ── Header ── */
+  /* ── HEADER ── */
   .site-header {
-    background: var(--moodle-header);
-    padding: 0 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 56px;
-    box-shadow: 0 2px 4px rgba(0,0,0,.3);
+    height: 60px;
+    box-shadow: var(--shadow);
     position: sticky; top: 0; z-index: 100;
   }
-  .site-header .logo {
-    display: flex; align-items: center; gap: 10px; text-decoration: none;
+
+  .logo-wrap {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; margin-right: 40px;
   }
-  .site-header .logo-icon {
-    width: 36px; height: 36px;
-    background: linear-gradient(135deg, #f98012, #e05c00);
-    border-radius: 8px;
+  .logo-img {
+    width: 40px; height: 40px;
+    background: var(--teal);
+    border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 700; color: #fff;
-    font-family: 'PT Mono', monospace;
+    color: white; font-weight: 700; font-size: 16px;
   }
-  .site-header .logo-text { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .3px; }
-  .site-header .logo-sub { color: rgba(255,255,255,.6); font-size: 12px; font-weight: 400; }
-  .header-user { color: rgba(255,255,255,.8); font-size: 13px; }
+  .logo-text-wrap { line-height: 1.2; }
+  .logo-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .logo-sub { font-size: 11px; color: var(--teal); font-weight: 600; }
 
-  /* ── Nav bar ── */
-  .site-nav {
-    background: var(--moodle-nav);
-    padding: 0 24px;
-    display: flex; align-items: center; gap: 4px;
-    height: 42px; border-bottom: 1px solid rgba(0,0,0,.2);
-  }
+  .site-nav { display: flex; align-items: center; gap: 4px; }
   .site-nav a {
-    color: rgba(255,255,255,.75); text-decoration: none;
-    font-size: 13px; padding: 6px 12px; border-radius: 4px;
-    transition: background .15s, color .15s;
+    color: var(--text-muted); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    padding: 6px 14px; border-radius: 4px;
+    transition: all .15s;
   }
-  .site-nav a:hover, .site-nav a.active { background: rgba(255,255,255,.12); color: #fff; }
-  .site-nav .sep { color: rgba(255,255,255,.3); font-size: 11px; }
+  .site-nav a:hover { background: var(--teal-light); color: var(--teal); }
+  .site-nav a.active { color: var(--orange); font-weight: 600; }
 
-  /* ── Breadcrumb ── */
-  .breadcrumb-bar {
-    background: #fff; border-bottom: 1px solid var(--border);
-    padding: 8px 24px; display: flex; align-items: center; gap: 6px;
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 32px;
+    display: flex; align-items: center; gap: 6px;
     font-size: 13px; color: var(--text-muted);
   }
-  .breadcrumb-bar a { color: var(--moodle-blue); text-decoration: none; }
-  .breadcrumb-bar a:hover { text-decoration: underline; }
-  .breadcrumb-bar .sep { color: #bbb; }
+  .breadcrumb a { color: var(--link); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb .sep { color: #ccc; }
 
-  /* ── Layout ── */
-  .layout { display: flex; max-width: 1300px; margin: 0 auto; padding: 20px 16px; gap: 20px; }
+  /* ── LAYOUT ── */
+  .page-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px; display: flex; gap: 20px; }
 
-  /* ── Sidebar ── */
-  .sidebar {
-    width: 220px; flex-shrink: 0;
-  }
+  /* ── SIDEBAR ── */
+  .sidebar { width: 210px; flex-shrink: 0; }
+
   .sidebar-block {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; overflow: hidden; margin-bottom: 16px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; margin-bottom: 16px; overflow: hidden;
+    box-shadow: var(--shadow);
   }
   .sidebar-block-title {
-    background: var(--moodle-blue); color: #fff;
-    font-size: 13px; font-weight: 700; padding: 8px 12px;
+    background: var(--teal); color: white;
+    font-size: 12px; font-weight: 700; padding: 9px 14px;
+    text-transform: uppercase; letter-spacing: .6px;
+  }
+  .sidebar-block-body { padding: 6px 0; }
+  .sidebar-block-body a {
+    display: block; padding: 6px 14px; font-size: 13px;
+    color: var(--link); text-decoration: none;
+    transition: background .12s;
+    cursor: pointer;
+  }
+  .sidebar-block-body a:hover { background: var(--teal-light); }
+  .sidebar-block-body .cat {
+    display: block; padding: 8px 14px 4px; font-size: 11px;
+    font-weight: 700; color: var(--text-light);
     text-transform: uppercase; letter-spacing: .5px;
   }
-  .sidebar-block-body { padding: 8px 0; }
-  .sidebar-block-body a {
-    display: block; padding: 5px 14px; font-size: 13px;
-    color: var(--moodle-blue); text-decoration: none;
-    transition: background .12s;
-  }
-  .sidebar-block-body a:hover { background: var(--moodle-blue-light); }
-  .sidebar-block-body .cat {
-    display: block; padding: 5px 14px; font-size: 11px; font-weight: 700;
-    color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px;
-    margin-top: 6px;
-  }
-  .sidebar-progress {
-    padding: 10px 14px; font-size: 12px; color: var(--text-muted);
-  }
-  .progress-bar-outer {
-    background: #e9ecef; border-radius: 99px; height: 8px; margin: 6px 0;
-    overflow: hidden;
-  }
-  .progress-bar-inner {
-    background: var(--green); height: 100%; border-radius: 99px;
-    width: 0%; transition: width 1s ease;
-  }
+  .progress-wrap { padding: 10px 14px; }
+  .progress-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .progress-bar-outer { background: #e9ecef; border-radius: 99px; height: 6px; overflow: hidden; }
+  .progress-bar-inner { background: var(--teal); height: 100%; border-radius: 99px; width: 0; transition: width .8s ease; }
+  .progress-count { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
 
-  /* ── Main ── */
+  /* ── MAIN ── */
   .main { flex: 1; min-width: 0; }
 
-  .page-header {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; padding: 18px 22px; margin-bottom: 18px;
+  /* page title block */
+  .page-title-block {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 20px 24px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
   }
-  .page-header h1 {
-    font-size: 22px; color: var(--moodle-header); font-weight: 700;
-    margin-bottom: 6px;
+  .page-title-block h1 {
+    font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px;
   }
-  .page-header .meta { font-size: 13px; color: var(--text-muted); }
-  .page-header .meta span { margin-right: 16px; }
-  .page-header .badge {
-    display: inline-block; background: var(--moodle-orange); color: #fff;
-    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px;
-    text-transform: uppercase; letter-spacing: .5px; vertical-align: middle;
-  }
+  .page-meta { font-size: 13px; color: var(--text-muted); display: flex; gap: 20px; flex-wrap: wrap; }
+  .page-meta span { display: flex; align-items: center; gap: 4px; }
 
-  /* ── Filter bar ── */
+  /* filter bar */
   .filter-bar {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; padding: 10px 14px; margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 14px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    box-shadow: var(--shadow);
   }
-  .filter-bar label { font-size: 13px; color: var(--text-muted); }
+  .filter-label { font-size: 13px; color: var(--text-muted); margin-right: 4px; }
   .filter-btn {
-    border: 1px solid var(--border); background: #fff; color: var(--text);
-    padding: 4px 12px; border-radius: 3px; font-size: 12px; cursor: pointer;
-    transition: all .12s; font-family: 'PT Sans', sans-serif;
+    border: 1px solid var(--border); background: var(--white); color: var(--text-muted);
+    padding: 4px 10px; border-radius: 4px; font-size: 12px; cursor: pointer;
+    transition: all .12s; font-family: inherit;
   }
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--moodle-blue); color: #fff; border-color: var(--moodle-blue);
-  }
+  .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-btn.active { background: var(--teal); color: white; border-color: var(--teal); }
   .filter-search {
-    margin-left: auto; border: 1px solid var(--border); border-radius: 3px;
-    padding: 4px 10px; font-size: 13px; font-family: 'PT Sans', sans-serif;
-    outline: none; color: var(--text);
+    margin-left: auto; border: 1px solid var(--border); border-radius: 4px;
+    padding: 5px 10px; font-size: 13px; font-family: inherit; outline: none; color: var(--text);
+    width: 200px;
   }
-  .filter-search:focus { border-color: var(--moodle-blue); }
+  .filter-search:focus { border-color: var(--teal); }
 
-  /* ── Task card ── */
+  /* ── TASK CARD ── */
   .task-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; margin-bottom: 12px;
-    transition: box-shadow .15s;
-    position: relative;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; margin-bottom: 8px;
+    box-shadow: var(--shadow); transition: box-shadow .15s;
   }
-  .task-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .task-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.1); }
 
   .task-header {
     display: flex; align-items: center; gap: 10px;
-    padding: 12px 16px; cursor: pointer;
-    user-select: none;
+    padding: 12px 16px; cursor: pointer; user-select: none;
   }
   .task-num {
-    width: 30px; height: 30px; border-radius: 50%;
-    background: var(--moodle-blue); color: #fff;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal); color: white;
     font-size: 12px; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .task-title { font-size: 15px; font-weight: 700; color: var(--moodle-blue); flex: 1; }
+  .task-title { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
   .task-tag {
-    background: var(--tag-bg); color: var(--tag-text);
-    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px;
-    text-transform: uppercase; letter-spacing: .4px; flex-shrink: 0;
+    font-size: 11px; font-weight: 600; padding: 2px 8px;
+    border-radius: 3px; flex-shrink: 0;
+    background: var(--teal-light); color: var(--teal);
+    border: 1px solid var(--teal-border);
   }
-  .task-tag.graphs { background: #e6f4ea; color: #1a7f37; }
-  .task-tag.trees  { background: #fff3e0; color: #b45309; }
-  .task-tag.dp     { background: #f3e8ff; color: #7c3aed; }
-  .task-tag.greedy { background: #fef9c3; color: #854d0e; }
-  .task-tag.sort   { background: #fce7f3; color: #9d174d; }
-  .task-tag.hash   { background: #ecfdf5; color: #065f46; }
-  .task-tag.search { background: #eff6ff; color: #1e40af; }
-  .task-toggle { color: var(--text-muted); font-size: 16px; transition: transform .2s; }
+  .task-tag.graphs { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+  .task-tag.trees  { background: #fff3e0; color: #e65100; border-color: #ffcc80; }
+  .task-tag.dp     { background: #f3e5f5; color: #6a1b9a; border-color: #ce93d8; }
+  .task-tag.greedy { background: #fffde7; color: #f57f17; border-color: #fff176; }
+  .task-tag.sort   { background: #fce4ec; color: #880e4f; border-color: #f48fb1; }
+  .task-tag.hash   { background: #e0f2f1; color: #00695c; border-color: #80cbc4; }
+  .task-tag.search { background: #e3f2fd; color: #0d47a1; border-color: #90caf9; }
+  .task-toggle { color: var(--text-light); font-size: 12px; transition: transform .2s; }
   .task-card.open .task-toggle { transform: rotate(180deg); }
 
   .task-body { display: none; border-top: 1px solid var(--border); }
   .task-card.open .task-body { display: block; }
 
   .task-desc {
-    padding: 12px 16px; font-size: 14px; color: var(--text-muted);
-    border-bottom: 1px solid #f0f0f0;
+    padding: 10px 16px; font-size: 13px; color: var(--text-muted);
+    background: #fafafa; border-bottom: 1px solid #f0f0f0;
   }
 
   .code-wrap { position: relative; }
   .code-block {
-    background: #1e2330; color: #abb2bf;
-    font-family: 'PT Mono', 'Courier New', monospace;
+    background: var(--code-bg); color: var(--code-text);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     font-size: 13px; line-height: 1.65;
-    padding: 16px 18px; overflow-x: auto;
-    margin: 0;
-    border-radius: 0 0 4px 4px;
+    padding: 16px 18px; overflow-x: auto; margin: 0;
+    border-radius: 0 0 6px 6px;
   }
-  .code-block .kw  { color: #c678dd; }
-  .code-block .fn  { color: #61afef; }
-  .code-block .cls { color: #e5c07b; }
-  .code-block .str { color: #98c379; }
-  .code-block .num { color: #d19a66; }
-  .code-block .cm  { color: #5c6370; }
-  .code-block .op  { color: #56b6c2; }
 
   .copy-btn {
-    position: absolute; top: 10px; right: 12px;
+    position: absolute; top: 8px; right: 10px;
     background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
-    color: rgba(255,255,255,.6); font-size: 12px; padding: 4px 10px;
-    border-radius: 3px; cursor: pointer; font-family: 'PT Sans', sans-serif;
+    color: rgba(255,255,255,.55); font-size: 11px; padding: 3px 9px;
+    border-radius: 3px; cursor: pointer; font-family: inherit;
     transition: all .15s;
   }
-  .copy-btn:hover { background: var(--moodle-blue); color: #fff; border-color: var(--moodle-blue); }
-  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+  .copy-btn:hover { background: var(--teal); color: white; border-color: var(--teal); }
+  .copy-btn.copied { background: var(--green); color: white; border-color: var(--green); }
 
-  /* ── Footer ── */
+  /* ── FOOTER ── */
   .site-footer {
     background: #2c3e50; color: rgba(255,255,255,.6);
-    padding: 28px 24px; margin-top: 40px; font-size: 13px;
+    padding: 28px 32px; margin-top: 40px;
   }
-  .footer-inner { max-width: 1300px; margin: 0 auto; display: flex; gap: 40px; flex-wrap: wrap; }
-  .footer-col h4 { color: rgba(255,255,255,.9); font-size: 13px; margin-bottom: 8px; }
-  .footer-col p, .footer-col a { color: rgba(255,255,255,.55); line-height: 1.8; text-decoration: none; display: block; }
-  .footer-col a:hover { color: #fff; }
-  .footer-copy { text-align: center; color: rgba(255,255,255,.35); font-size: 12px; margin-top: 20px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; }
+  .footer-col h4 { color: rgba(255,255,255,.9); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .footer-col p, .footer-col a {
+    color: rgba(255,255,255,.5); font-size: 13px; line-height: 2;
+    text-decoration: none; display: block;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    text-align: center; color: rgba(255,255,255,.3);
+    font-size: 12px; margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
 
-  /* ── Misc ── */
+  /* scroll top */
   #scroll-top {
-    position: fixed; bottom: 24px; right: 24px; width: 40px; height: 40px;
-    background: var(--moodle-blue); color: #fff; border: none; border-radius: 50%;
-    font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .2s;
+    position: fixed; bottom: 24px; right: 24px; width: 38px; height: 38px;
+    background: var(--teal); color: white; border: none; border-radius: 50%;
+    font-size: 16px; cursor: pointer; opacity: 0; transition: opacity .2s;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 2px 8px rgba(0,0,0,.2);
   }
   #scroll-top.visible { opacity: 1; }
-
   .hidden { display: none !important; }
 
   @media (max-width: 768px) {
     .sidebar { display: none; }
-    .layout { padding: 12px 8px; }
+    .page-wrap { padding: 12px 8px; }
+    .site-nav { display: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ══ HEADER ══ -->
+<!-- HEADER -->
 <header class="site-header">
-  <a class="logo" href="#">
-    <div class="logo-icon">S</div>
-    <div>
-      <div class="logo-text">Sirius LMS</div>
-      <div class="logo-sub">Цифровая образовательная платформа</div>
+  <a class="logo-wrap" href="https://moodle.siriusuniversity.ru/my/courses.php">
+    <div class="logo-img">С</div>
+    <div class="logo-text-wrap">
+      <div class="logo-title">Университет «Сириус»</div>
+      <div class="logo-sub">LMS</div>
     </div>
   </a>
-  <div class="header-user">Основы алгоритмизации и программирования</div>
+  <nav class="site-nav">
+    <a href="https://moodle.siriusuniversity.ru/my/courses.php">Главная</a>
+    <a href="https://moodle.siriusuniversity.ru/my/courses.php">Личный кабинет</a>
+    <a href="https://moodle.siriusuniversity.ru/my/courses.php">Мои курсы</a>
+    <a class="active" href="#">ОАП</a>
+  </nav>
 </header>
 
-<!-- ══ NAV ══ -->
-<nav class="site-nav">
-  <a href="#">Главная</a>
-  <span class="sep">›</span>
-  <a href="#">Мои курсы</a>
-  <span class="sep">›</span>
-  <a class="active" href="#">ОАП (2026)</a>
-</nav>
-
-<!-- ══ BREADCRUMB ══ -->
-<div class="breadcrumb-bar">
-  <a href="#">Главная</a><span class="sep">/</span>
-  <a href="#">ОАП</a><span class="sep">/</span>
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="https://moodle.siriusuniversity.ru/my/courses.php">Личный кабинет</a>
+  <span class="sep">/</span>
+  <a href="https://moodle.siriusuniversity.ru/my/courses.php">Мои курсы</a>
+  <span class="sep">/</span>
+  <a href="#">ОАП</a>
+  <span class="sep">/</span>
   <span>Задачи к экзамену — решения</span>
 </div>
 
-<!-- ══ LAYOUT ══ -->
-<div class="layout">
+<!-- LAYOUT -->
+<div class="page-wrap">
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
@@ -307,50 +294,51 @@
       <div class="sidebar-block-title">Навигация</div>
       <div class="sidebar-block-body">
         <span class="cat">Разделы</span>
-        <a href="#" onclick="filterByTag('all')">Все задачи (64)</a>
-        <a href="#" onclick="filterByTag('math')">Числа и математика</a>
-        <a href="#" onclick="filterByTag('strings')">Строки и скобки</a>
-        <a href="#" onclick="filterByTag('lists')">Связные списки</a>
-        <a href="#" onclick="filterByTag('stack')">Стек / Очередь</a>
-        <a href="#" onclick="filterByTag('hash')">Хеш-таблицы</a>
-        <a href="#" onclick="filterByTag('search')">Поиск</a>
-        <a href="#" onclick="filterByTag('sort')">Сортировки</a>
-        <a href="#" onclick="filterByTag('graphs')">Графы</a>
-        <a href="#" onclick="filterByTag('trees')">Деревья</a>
-        <a href="#" onclick="filterByTag('greedy')">Жадные алгоритмы</a>
-        <a href="#" onclick="filterByTag('dp')">Динамика</a>
+        <a onclick="filterByTag('all', null); return false;">Все задачи (64)</a>
+        <a onclick="filterByTag('math', null); return false;">Числа и математика</a>
+        <a onclick="filterByTag('strings', null); return false;">Строки и скобки</a>
+        <a onclick="filterByTag('lists', null); return false;">Связные списки</a>
+        <a onclick="filterByTag('stack', null); return false;">Стек / Очередь</a>
+        <a onclick="filterByTag('hash', null); return false;">Хеш-таблицы</a>
+        <a onclick="filterByTag('search', null); return false;">Поиск</a>
+        <a onclick="filterByTag('sort', null); return false;">Сортировки</a>
+        <a onclick="filterByTag('graphs', null); return false;">Графы</a>
+        <a onclick="filterByTag('trees', null); return false;">Деревья</a>
+        <a onclick="filterByTag('greedy', null); return false;">Жадные алгоритмы</a>
+        <a onclick="filterByTag('dp', null); return false;">Динамическое программирование</a>
       </div>
     </div>
     <div class="sidebar-block">
       <div class="sidebar-block-title">Прогресс</div>
-      <div class="sidebar-progress">
-        <div>Скопировано: <b id="copied-count">0</b> / 64</div>
+      <div class="progress-wrap">
+        <div class="progress-label">Скопировано решений</div>
         <div class="progress-bar-outer">
           <div class="progress-bar-inner" id="progress-bar"></div>
         </div>
-        <div style="font-size:11px;margin-top:4px;">Задачи, код которых вы скопировали</div>
+        <div class="progress-count"><b id="copied-count">0</b> / 64</div>
       </div>
     </div>
   </aside>
 
   <!-- MAIN -->
   <main class="main">
-    <div class="page-header">
-      <h1>Задачи к экзамену по дисциплине «Основы алгоритмизации и программирования» (2026) <span class="badge">Решения</span></h1>
-      <div class="meta">
-        <span>📁 64 задачи</span>
+
+    <div class="page-title-block">
+      <h1>Задачи к экзамену по дисциплине «Основы алгоритмизации и программирования» (2026)</h1>
+      <div class="page-meta">
+        <span>📋 64 задачи</span>
         <span>🐍 Python 3</span>
-        <span>Последнее изменение: 6 июня 2026</span>
+        <span>📅 Последнее изменение: 6 июня 2026</span>
       </div>
     </div>
 
     <div class="filter-bar">
-      <label>Фильтр:</label>
+      <span class="filter-label">Фильтр:</span>
       <button class="filter-btn active" onclick="filterByTag('all', this)">Все</button>
       <button class="filter-btn" onclick="filterByTag('math', this)">Числа</button>
       <button class="filter-btn" onclick="filterByTag('strings', this)">Строки</button>
       <button class="filter-btn" onclick="filterByTag('lists', this)">Списки</button>
-      <button class="filter-btn" onclick="filterByTag('stack', this)">Стек/Очередь</button>
+      <button class="filter-btn" onclick="filterByTag('stack', this)">Стек</button>
       <button class="filter-btn" onclick="filterByTag('hash', this)">Хеш</button>
       <button class="filter-btn" onclick="filterByTag('search', this)">Поиск</button>
       <button class="filter-btn" onclick="filterByTag('sort', this)">Сортировки</button>
@@ -358,10 +346,10 @@
       <button class="filter-btn" onclick="filterByTag('trees', this)">Деревья</button>
       <button class="filter-btn" onclick="filterByTag('greedy', this)">Жадные</button>
       <button class="filter-btn" onclick="filterByTag('dp', this)">Динамика</button>
-      <input class="filter-search" type="text" placeholder="🔍 Поиск по названию..." oninput="filterBySearch(this.value)">
+      <input class="filter-search" type="text" placeholder="🔍 Поиск..." oninput="filterBySearch(this.value)">
     </div>
 
-    <div id="tasks-container">
+<div id="tasks-container">
 
 <!-- ════════════════════════════════════════════════ ЗАДАЧИ ════════════════════════════════════════════════ -->
 
@@ -2062,55 +2050,49 @@ def solution(nums: list[int]) -> int:
 </div>
 
     </div><!-- /tasks-container -->
+
   </main>
 </div>
 
-<!-- ══ FOOTER ══ -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col">
-      <h4>Sirius LMS</h4>
-      <p>Цифровая образовательная платформа<br>Университета «Сириус»</p>
+      <h4>Цифровая образовательная платформа</h4>
+      <p>Университет «Сириус»</p>
     </div>
     <div class="footer-col">
       <h4>Контакты</h4>
       <p>Техническая поддержка</p>
-      <a href="#">moodlesupport@siriusuniversity.ru</a>
+      <a href="mailto:moodlesupport@siriusuniversity.ru">moodlesupport@siriusuniversity.ru</a>
     </div>
     <div class="footer-col">
       <h4>АНОО ВО «Университет «Сириус»</h4>
-      <a href="#">Сайт университета</a>
+      <a href="https://siriusuniversity.ru">Сайт университета</a>
     </div>
   </div>
-  <div class="footer-copy">© 2019–2025 Университет «Сириус»</div>
+  <div class="footer-bottom">© 2019–2025 Университет «Сириус».</div>
 </footer>
 
 <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-// ── Toggle card ──
 function toggleCard(header) {
-  const card = header.closest('.task-card');
-  card.classList.toggle('open');
+  header.closest('.task-card').classList.toggle('open');
 }
 
-// ── Copy code ──
 let copiedCount = 0;
-const copiedTasks = new Set();
+const copiedSet = new Set();
 
 function copyCode(btn) {
   const pre = btn.nextElementSibling;
   navigator.clipboard.writeText(pre.textContent).then(() => {
     btn.textContent = '✓ Скопировано';
     btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = 'Копировать';
-      btn.classList.remove('copied');
-    }, 2000);
-    const card = btn.closest('.task-card');
-    const num = card.querySelector('.task-num').textContent;
-    if (!copiedTasks.has(num)) {
-      copiedTasks.add(num);
+    setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 2000);
+    const num = btn.closest('.task-card').querySelector('.task-num').textContent;
+    if (!copiedSet.has(num)) {
+      copiedSet.add(num);
       copiedCount++;
       document.getElementById('copied-count').textContent = copiedCount;
       document.getElementById('progress-bar').style.width = (copiedCount / 64 * 100) + '%';
@@ -2118,7 +2100,6 @@ function copyCode(btn) {
   });
 }
 
-// ── Filter by tag ──
 function filterByTag(tag, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -2127,7 +2108,6 @@ function filterByTag(tag, btn) {
   });
 }
 
-// ── Filter by search ──
 function filterBySearch(q) {
   const lq = q.toLowerCase();
   document.querySelectorAll('.task-card').forEach(card => {
@@ -2135,22 +2115,15 @@ function filterBySearch(q) {
     const num = card.querySelector('.task-num').textContent;
     card.classList.toggle('hidden', !title.includes(lq) && !num.includes(lq));
   });
-  if (q) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  }
+  if (q) document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
 }
 
-// ── Scroll-to-top ──
-const scrollBtn = document.getElementById('scroll-top');
 window.addEventListener('scroll', () => {
-  scrollBtn.classList.toggle('visible', window.scrollY > 300);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 300);
 });
 
-// ── Keyboard shortcut: open all / close all ──
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.task-card.open').forEach(c => c.classList.remove('open'));
-  }
+  if (e.key === 'Escape') document.querySelectorAll('.task-card.open').forEach(c => c.classList.remove('open'));
 });
 </script>
 </body>
