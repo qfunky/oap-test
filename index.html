@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОАП: Решения задач к экзамену | Sirius LMS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --moodle-blue: #0f6cbf;
+    --moodle-blue-dark: #0a4a8f;
+    --moodle-blue-light: #e8f1fb;
+    --moodle-header: #0a3d6b;
+    --moodle-nav: #17375e;
+    --moodle-orange: #f98012;
+    --bg: #f3f3f3;
+    --card: #ffffff;
+    --border: #dee2e6;
+    --text: #333;
+    --text-muted: #6c757d;
+    --tag-bg: #e8f1fb;
+    --tag-text: #0a4a8f;
+    --green: #28a745;
+    --copy-hover: #0a4a8f;
+  }
+
+  body {
+    font-family: 'PT Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--moodle-header);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .site-header .logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .site-header .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #f98012, #e05c00);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff;
+    font-family: 'PT Mono', monospace;
+  }
+  .site-header .logo-text { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .3px; }
+  .site-header .logo-sub { color: rgba(255,255,255,.6); font-size: 12px; font-weight: 400; }
+  .header-user { color: rgba(255,255,255,.8); font-size: 13px; }
+
+  /* ── Nav bar ── */
+  .site-nav {
+    background: var(--moodle-nav);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 4px;
+    height: 42px; border-bottom: 1px solid rgba(0,0,0,.2);
+  }
+  .site-nav a {
+    color: rgba(255,255,255,.75); text-decoration: none;
+    font-size: 13px; padding: 6px 12px; border-radius: 4px;
+    transition: background .15s, color .15s;
+  }
+  .site-nav a:hover, .site-nav a.active { background: rgba(255,255,255,.12); color: #fff; }
+  .site-nav .sep { color: rgba(255,255,255,.3); font-size: 11px; }
+
+  /* ── Breadcrumb ── */
+  .breadcrumb-bar {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 8px 24px; display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .breadcrumb-bar a { color: var(--moodle-blue); text-decoration: none; }
+  .breadcrumb-bar a:hover { text-decoration: underline; }
+  .breadcrumb-bar .sep { color: #bbb; }
+
+  /* ── Layout ── */
+  .layout { display: flex; max-width: 1300px; margin: 0 auto; padding: 20px 16px; gap: 20px; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 220px; flex-shrink: 0;
+  }
+  .sidebar-block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden; margin-bottom: 16px;
+  }
+  .sidebar-block-title {
+    background: var(--moodle-blue); color: #fff;
+    font-size: 13px; font-weight: 700; padding: 8px 12px;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .sidebar-block-body { padding: 8px 0; }
+  .sidebar-block-body a {
+    display: block; padding: 5px 14px; font-size: 13px;
+    color: var(--moodle-blue); text-decoration: none;
+    transition: background .12s;
+  }
+  .sidebar-block-body a:hover { background: var(--moodle-blue-light); }
+  .sidebar-block-body .cat {
+    display: block; padding: 5px 14px; font-size: 11px; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px;
+    margin-top: 6px;
+  }
+  .sidebar-progress {
+    padding: 10px 14px; font-size: 12px; color: var(--text-muted);
+  }
+  .progress-bar-outer {
+    background: #e9ecef; border-radius: 99px; height: 8px; margin: 6px 0;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    background: var(--green); height: 100%; border-radius: 99px;
+    width: 0%; transition: width 1s ease;
+  }
+
+  /* ── Main ── */
+  .main { flex: 1; min-width: 0; }
+
+  .page-header {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 18px 22px; margin-bottom: 18px;
+  }
+  .page-header h1 {
+    font-size: 22px; color: var(--moodle-header); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .page-header .meta { font-size: 13px; color: var(--text-muted); }
+  .page-header .meta span { margin-right: 16px; }
+  .page-header .badge {
+    display: inline-block; background: var(--moodle-orange); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px;
+    text-transform: uppercase; letter-spacing: .5px; vertical-align: middle;
+  }
+
+  /* ── Filter bar ── */
+  .filter-bar {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 10px 14px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-bar label { font-size: 13px; color: var(--text-muted); }
+  .filter-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 4px 12px; border-radius: 3px; font-size: 12px; cursor: pointer;
+    transition: all .12s; font-family: 'PT Sans', sans-serif;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--moodle-blue); color: #fff; border-color: var(--moodle-blue);
+  }
+  .filter-search {
+    margin-left: auto; border: 1px solid var(--border); border-radius: 3px;
+    padding: 4px 10px; font-size: 13px; font-family: 'PT Sans', sans-serif;
+    outline: none; color: var(--text);
+  }
+  .filter-search:focus { border-color: var(--moodle-blue); }
+
+  /* ── Task card ── */
+  .task-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; margin-bottom: 12px;
+    transition: box-shadow .15s;
+    position: relative;
+  }
+  .task-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+
+  .task-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; cursor: pointer;
+    user-select: none;
+  }
+  .task-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--moodle-blue); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .task-title { font-size: 15px; font-weight: 700; color: var(--moodle-blue); flex: 1; }
+  .task-tag {
+    background: var(--tag-bg); color: var(--tag-text);
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px;
+    text-transform: uppercase; letter-spacing: .4px; flex-shrink: 0;
+  }
+  .task-tag.graphs { background: #e6f4ea; color: #1a7f37; }
+  .task-tag.trees  { background: #fff3e0; color: #b45309; }
+  .task-tag.dp     { background: #f3e8ff; color: #7c3aed; }
+  .task-tag.greedy { background: #fef9c3; color: #854d0e; }
+  .task-tag.sort   { background: #fce7f3; color: #9d174d; }
+  .task-tag.hash   { background: #ecfdf5; color: #065f46; }
+  .task-tag.search { background: #eff6ff; color: #1e40af; }
+  .task-toggle { color: var(--text-muted); font-size: 16px; transition: transform .2s; }
+  .task-card.open .task-toggle { transform: rotate(180deg); }
+
+  .task-body { display: none; border-top: 1px solid var(--border); }
+  .task-card.open .task-body { display: block; }
+
+  .task-desc {
+    padding: 12px 16px; font-size: 14px; color: var(--text-muted);
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .code-wrap { position: relative; }
+  .code-block {
+    background: #1e2330; color: #abb2bf;
+    font-family: 'PT Mono', 'Courier New', monospace;
+    font-size: 13px; line-height: 1.65;
+    padding: 16px 18px; overflow-x: auto;
+    margin: 0;
+    border-radius: 0 0 4px 4px;
+  }
+  .code-block .kw  { color: #c678dd; }
+  .code-block .fn  { color: #61afef; }
+  .code-block .cls { color: #e5c07b; }
+  .code-block .str { color: #98c379; }
+  .code-block .num { color: #d19a66; }
+  .code-block .cm  { color: #5c6370; }
+  .code-block .op  { color: #56b6c2; }
+
+  .copy-btn {
+    position: absolute; top: 10px; right: 12px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.6); font-size: 12px; padding: 4px 10px;
+    border-radius: 3px; cursor: pointer; font-family: 'PT Sans', sans-serif;
+    transition: all .15s;
+  }
+  .copy-btn:hover { background: var(--moodle-blue); color: #fff; border-color: var(--moodle-blue); }
+  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* ── Footer ── */
+  .site-footer {
+    background: #2c3e50; color: rgba(255,255,255,.6);
+    padding: 28px 24px; margin-top: 40px; font-size: 13px;
+  }
+  .footer-inner { max-width: 1300px; margin: 0 auto; display: flex; gap: 40px; flex-wrap: wrap; }
+  .footer-col h4 { color: rgba(255,255,255,.9); font-size: 13px; margin-bottom: 8px; }
+  .footer-col p, .footer-col a { color: rgba(255,255,255,.55); line-height: 1.8; text-decoration: none; display: block; }
+  .footer-col a:hover { color: #fff; }
+  .footer-copy { text-align: center; color: rgba(255,255,255,.35); font-size: 12px; margin-top: 20px; }
+
+  /* ── Misc ── */
+  #scroll-top {
+    position: fixed; bottom: 24px; right: 24px; width: 40px; height: 40px;
+    background: var(--moodle-blue); color: #fff; border: none; border-radius: 50%;
+    font-size: 18px; cursor: pointer; opacity: 0; transition: opacity .2s;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  #scroll-top.visible { opacity: 1; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .layout { padding: 12px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <a class="logo" href="#">
+    <div class="logo-icon">S</div>
+    <div>
+      <div class="logo-text">Sirius LMS</div>
+      <div class="logo-sub">Цифровая образовательная платформа</div>
+    </div>
+  </a>
+  <div class="header-user">Основы алгоритмизации и программирования</div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav class="site-nav">
+  <a href="#">Главная</a>
+  <span class="sep">›</span>
+  <a href="#">Мои курсы</a>
+  <span class="sep">›</span>
+  <a class="active" href="#">ОАП (2026)</a>
+</nav>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="breadcrumb-bar">
+  <a href="#">Главная</a><span class="sep">/</span>
+  <a href="#">ОАП</a><span class="sep">/</span>
+  <span>Задачи к экзамену — решения</span>
+</div>
+
+<!-- ══ LAYOUT ══ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <div class="sidebar-block-title">Навигация</div>
+      <div class="sidebar-block-body">
+        <span class="cat">Разделы</span>
+        <a href="#" onclick="filterByTag('all')">Все задачи (64)</a>
+        <a href="#" onclick="filterByTag('math')">Числа и математика</a>
+        <a href="#" onclick="filterByTag('strings')">Строки и скобки</a>
+        <a href="#" onclick="filterByTag('lists')">Связные списки</a>
+        <a href="#" onclick="filterByTag('stack')">Стек / Очередь</a>
+        <a href="#" onclick="filterByTag('hash')">Хеш-таблицы</a>
+        <a href="#" onclick="filterByTag('search')">Поиск</a>
+        <a href="#" onclick="filterByTag('sort')">Сортировки</a>
+        <a href="#" onclick="filterByTag('graphs')">Графы</a>
+        <a href="#" onclick="filterByTag('trees')">Деревья</a>
+        <a href="#" onclick="filterByTag('greedy')">Жадные алгоритмы</a>
+        <a href="#" onclick="filterByTag('dp')">Динамика</a>
+      </div>
+    </div>
+    <div class="sidebar-block">
+      <div class="sidebar-block-title">Прогресс</div>
+      <div class="sidebar-progress">
+        <div>Скопировано: <b id="copied-count">0</b> / 64</div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progress-bar"></div>
+        </div>
+        <div style="font-size:11px;margin-top:4px;">Задачи, код которых вы скопировали</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <h1>Задачи к экзамену по дисциплине «Основы алгоритмизации и программирования» (2026) <span class="badge">Решения</span></h1>
+      <div class="meta">
+        <span>📁 64 задачи</span>
+        <span>🐍 Python 3</span>
+        <span>Последнее изменение: 6 июня 2026</span>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <label>Фильтр:</label>
+      <button class="filter-btn active" onclick="filterByTag('all', this)">Все</button>
+      <button class="filter-btn" onclick="filterByTag('math', this)">Числа</button>
+      <button class="filter-btn" onclick="filterByTag('strings', this)">Строки</button>
+      <button class="filter-btn" onclick="filterByTag('lists', this)">Списки</button>
+      <button class="filter-btn" onclick="filterByTag('stack', this)">Стек/Очередь</button>
+      <button class="filter-btn" onclick="filterByTag('hash', this)">Хеш</button>
+      <button class="filter-btn" onclick="filterByTag('search', this)">Поиск</button>
+      <button class="filter-btn" onclick="filterByTag('sort', this)">Сортировки</button>
+      <button class="filter-btn" onclick="filterByTag('graphs', this)">Графы</button>
+      <button class="filter-btn" onclick="filterByTag('trees', this)">Деревья</button>
+      <button class="filter-btn" onclick="filterByTag('greedy', this)">Жадные</button>
+      <button class="filter-btn" onclick="filterByTag('dp', this)">Динамика</button>
+      <input class="filter-search" type="text" placeholder="🔍 Поиск по названию..." oninput="filterBySearch(this.value)">
+    </div>
+
+    <div id="tasks-container">
+
+<!-- ════════════════════════════════════════════════ ЗАДАЧИ ════════════════════════════════════════════════ -->
+
+<!-- 1 -->
+<div class="task-card" data-tag="math" data-title="Наибольший общий делитель">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">1</div>
+    <div class="task-title">Задача 1. Наибольший общий делитель</div>
+    <div class="task-tag">Числа</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Даны два целых положительных числа a и b. Найдите их наибольший общий делитель.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(a: int, b: int) -> int:
+    while b:
+        a, b = b, a % b
+    return a</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="task-card" data-tag="math" data-title="Проверка числа на простоту">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">2</div>
+    <div class="task-title">Задача 2. Проверка числа на простоту</div>
+    <div class="task-tag">Числа</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дано целое положительное число n. Определите, является ли оно простым.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int) -> bool:
+    if n < 2:
+        return False
+    if n < 4:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="task-card" data-tag="math" data-title="Количество общих делителей">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">3</div>
+    <div class="task-title">Задача 3. Количество общих делителей</div>
+    <div class="task-tag">Числа</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Даны два натуральных числа a и b. Найдите количество их общих делителей.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(a: int, b: int) -> int:
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    g = gcd(a, b)
+    return sum(1 for i in range(1, int(g**0.5) + 1) if g % i == 0) * 2 - (1 if int(g**0.5)**2 == g else 0)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="task-card" data-tag="math" data-title="K-тое простое число">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">4</div>
+    <div class="task-title">Задача 4. K-тое простое число</div>
+    <div class="task-tag">Числа</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дано натуральное число k. Найдите k-тое простое число.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(k: int) -> int:
+    def is_prime(n):
+        if n < 2: return False
+        if n < 4: return True
+        if n % 2 == 0 or n % 3 == 0: return False
+        i = 5
+        while i * i <= n:
+            if n % i == 0 or n % (i + 2) == 0: return False
+            i += 6
+        return True
+    count, n = 0, 1
+    while count < k:
+        n += 1
+        if is_prime(n):
+            count += 1
+    return n</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="task-card" data-tag="strings" data-title="Длина наибольшей правильной скобочной подстроки">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">5</div>
+    <div class="task-title">Задача 5. Длина наибольшей правильной скобочной подстроки</div>
+    <div class="task-tag">Строки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дана строка из '(' и ')'. Найдите длину наибольшей правильной скобочной подстроки.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(s: str) -> int:
+    stack = [-1]
+    res = 0
+    for i, c in enumerate(s):
+        if c == '(':
+            stack.append(i)
+        else:
+            stack.pop()
+            if not stack:
+                stack.append(i)
+            else:
+                res = max(res, i - stack[-1])
+    return res</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="task-card" data-tag="lists" data-title="Разворот односвязного списка">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">6</div>
+    <div class="task-title">Задача 6. Разворот односвязного списка</div>
+    <div class="task-tag">Списки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дан односвязный список. Разверните его in-place.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(head):
+    prev = None
+    cur = head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev = cur
+        cur = nxt
+    return prev</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="task-card" data-tag="lists" data-title="Поиск цикла в связном списке">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">7</div>
+    <div class="task-title">Задача 7. Поиск цикла в связном списке</div>
+    <div class="task-tag">Списки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дан односвязный список. Определите, содержит ли он цикл. (Алгоритм Флойда)</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(head) -> bool:
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="task-card" data-tag="lists" data-title="Слияние двух отсортированных списков">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">8</div>
+    <div class="task-title">Задача 8. Слияние двух отсортированных списков</div>
+    <div class="task-tag">Списки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Даны два отсортированных списка. Объедините их в один отсортированный.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(list1, list2):
+    dummy = ListNode()
+    cur = dummy
+    while list1 and list2:
+        if list1.val <= list2.val:
+            cur.next, list1 = list1, list1.next
+        else:
+            cur.next, list2 = list2, list2.next
+        cur = cur.next
+    cur.next = list1 or list2
+    return dummy.next</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="task-card" data-tag="stack" data-title="История браузера">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">9</div>
+    <div class="task-title">Задача 9. История браузера</div>
+    <div class="task-tag">Стек</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Реализуйте класс эмуляции кнопок «Назад» и «Вперёд» в браузере.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">class BrowserHistory:
+    def __init__(self, homepage: str):
+        self.history = [homepage]
+        self.idx = 0
+
+    def visit(self, url: str) -> None:
+        self.history = self.history[:self.idx + 1]
+        self.history.append(url)
+        self.idx += 1
+
+    def back(self, steps: int) -> str:
+        self.idx = max(0, self.idx - steps)
+        return self.history[self.idx]
+
+    def forward(self, steps: int) -> str:
+        self.idx = min(len(self.history) - 1, self.idx + steps)
+        return self.history[self.idx]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="task-card" data-tag="lists" data-title="Проверка палиндрома в связном списке">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">10</div>
+    <div class="task-title">Задача 10. Проверка палиндрома в связном списке</div>
+    <div class="task-tag">Списки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дан односвязный список. Определите, является ли он палиндромом.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(head) -> bool:
+    vals = []
+    cur = head
+    while cur:
+        vals.append(cur.val)
+        cur = cur.next
+    return vals == vals[::-1]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="task-card" data-tag="strings" data-title="Валидация скобочной последовательности">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">11</div>
+    <div class="task-title">Задача 11. Валидация скобочной последовательности</div>
+    <div class="task-tag">Строки</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Дана строка из '(', ')', '{', '}', '[', ']'. Определите правильность последовательности.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(s: str) -> bool:
+    stack = []
+    pairs = {')': '(', '}': '{', ']': '['}
+    for c in s:
+        if c in '({[':
+            stack.append(c)
+        else:
+            if not stack or stack[-1] != pairs[c]:
+                return False
+            stack.pop()
+    return not stack</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 12 -->
+<div class="task-card" data-tag="stack" data-title="Реализация стека на массиве">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">12</div>
+    <div class="task-title">Задача 12. Реализация стека на массиве</div>
+    <div class="task-tag">Стек</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Реализуйте структуру данных «Стек» с операциями push, pop, peek, is_empty.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">class Stack:
+    def __init__(self):
+        self.data = []
+
+    def push(self, x: int) -> None:
+        self.data.append(x)
+
+    def pop(self) -> int:
+        return self.data.pop()
+
+    def peek(self) -> int:
+        return self.data[-1]
+
+    def is_empty(self) -> bool:
+        return len(self.data) == 0</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 13 -->
+<div class="task-card" data-tag="stack" data-title="Реализация очереди на деке">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">13</div>
+    <div class="task-title">Задача 13. Реализация очереди на деке</div>
+    <div class="task-tag">Стек</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Реализуйте структуру «Очередь» с операциями enqueue, dequeue, front, is_empty.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.data = deque()
+
+    def enqueue(self, x: int) -> None:
+        self.data.append(x)
+
+    def dequeue(self) -> int:
+        return self.data.popleft()
+
+    def front(self) -> int:
+        return self.data[0]
+
+    def is_empty(self) -> bool:
+        return len(self.data) == 0</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 14 -->
+<div class="task-card" data-tag="graphs" data-title="Flood Fill">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">14</div>
+    <div class="task-title">Задача 14. Flood Fill (заливка)</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Выполните заливку области в матрице начиная с пикселя (sr, sc) новым цветом.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(image, sr, sc, new_color):
+    old_color = image[sr][sc]
+    if old_color == new_color:
+        return image
+    rows, cols = len(image), len(image[0])
+    def dfs(r, c):
+        if not (0 <= r < rows and 0 <= c < cols): return
+        if image[r][c] != old_color: return
+        image[r][c] = new_color
+        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
+            dfs(r+dr, c+dc)
+    dfs(sr, sc)
+    return image</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="task-card" data-tag="stack" data-title="Следующий больший элемент">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">15</div>
+    <div class="task-title">Задача 15. Следующий больший элемент</div>
+    <div class="task-tag">Стек</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Для каждого элемента найдите первый больший элемент справа. Используется монотонный стек.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> list[int]:
+    res = [-1] * len(nums)
+    stack = []
+    for i, v in enumerate(nums):
+        while stack and nums[stack[-1]] < v:
+            res[stack.pop()] = v
+        stack.append(i)
+    return res</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 16 -->
+<div class="task-card" data-tag="hash" data-title="Поиск дубликатов с хешированием">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">16</div>
+    <div class="task-title">Задача 16. Поиск дубликатов с хешированием</div>
+    <div class="task-tag hash">Хеш</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Определите, содержит ли массив дубликаты.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> bool:
+    return len(nums) != len(set(nums))</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 17 -->
+<div class="task-card" data-tag="hash" data-title="Подсчёт частоты элементов">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">17</div>
+    <div class="task-title">Задача 17. Подсчёт частоты элементов</div>
+    <div class="task-tag hash">Хеш</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Подсчитайте частоту каждого элемента массива.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> dict[int, int]:
+    freq = {}
+    for n in nums:
+        freq[n] = freq.get(n, 0) + 1
+    return freq</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 18 -->
+<div class="task-card" data-tag="hash" data-title="Two Sum">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">18</div>
+    <div class="task-title">Задача 18. Двухсуммная задача (Two Sum)</div>
+    <div class="task-tag hash">Хеш</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите индексы двух чисел, сумма которых равна target.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int], target: int) -> list[int]:
+    seen = {}
+    for i, v in enumerate(nums):
+        comp = target - v
+        if comp in seen:
+            return [seen[comp], i]
+        seen[v] = i</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 19 -->
+<div class="task-card" data-tag="hash" data-title="Группировка анаграмм">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">19</div>
+    <div class="task-title">Задача 19. Группировка анаграмм</div>
+    <div class="task-tag hash">Хеш</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Сгруппируйте анаграммы из массива строк вместе.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(strs: list[str]) -> list[list[str]]:
+    groups = {}
+    for s in strs:
+        key = tuple(sorted(s))
+        groups.setdefault(key, []).append(s)
+    return list(groups.values())</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 20 -->
+<div class="task-card" data-tag="search" data-title="Бинарный поиск элемента">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">20</div>
+    <div class="task-title">Задача 20. Бинарный поиск элемента</div>
+    <div class="task-tag search">Поиск</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите индекс элемента target в отсортированном массиве.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int], target: int) -> int:
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 21 -->
+<div class="task-card" data-tag="search" data-title="Бинарный поиск позиции вставки">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">21</div>
+    <div class="task-title">Задача 21. Бинарный поиск позиции вставки</div>
+    <div class="task-tag search">Поиск</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите индекс, на котором должен располагаться target, сохраняя порядок.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int], target: int) -> int:
+    lo, hi = 0, len(nums)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if nums[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 22 -->
+<div class="task-card" data-tag="search" data-title="Поиск в ротированном массиве">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">22</div>
+    <div class="task-title">Задача 22. Поиск в ротированном массиве</div>
+    <div class="task-tag search">Поиск</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите target в массиве, который был ротирован на некоторое количество позиций.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int], target: int) -> int:
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[lo] <= nums[mid]:
+            if nums[lo] <= target < nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        else:
+            if nums[mid] < target <= nums[hi]:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+    return -1</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 23 -->
+<div class="task-card" data-tag="search" data-title="QuickSelect">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">23</div>
+    <div class="task-title">Задача 23. QuickSelect (k-тая порядковая статистика)</div>
+    <div class="task-tag search">Поиск</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите k-тый наименьший элемент массива алгоритмом QuickSelect.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import random
+
+def solution(nums: list[int], k: int) -> int:
+    def quickselect(lo, hi):
+        pivot = nums[random.randint(lo, hi)]
+        lptr, mptr, rptr = lo, lo, hi
+        while mptr <= rptr:
+            if nums[mptr] < pivot:
+                nums[lo], nums[mptr] = nums[mptr], nums[lo]
+                lo += 1; mptr += 1
+            elif nums[mptr] == pivot:
+                mptr += 1
+            else:
+                nums[mptr], nums[rptr] = nums[rptr], nums[mptr]
+                rptr -= 1
+        if lo <= k - 1 < mptr:
+            return pivot
+        elif k - 1 < lo:
+            return quickselect(lptr, lo - 1)
+        else:
+            return quickselect(mptr, hi)
+    return quickselect(0, len(nums) - 1)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 24 -->
+<div class="task-card" data-tag="sort" data-title="Сортировка вставками">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">24</div>
+    <div class="task-title">Задача 24. Сортировка вставками</div>
+    <div class="task-tag sort">Сортировка</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Отсортируйте массив вставками, верните количество перестановок.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> int:
+    swaps = 0
+    for i in range(1, len(nums)):
+        j = i
+        while j > 0 and nums[j - 1] > nums[j]:
+            nums[j - 1], nums[j] = nums[j], nums[j - 1]
+            j -= 1
+            swaps += 1
+    return swaps</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 25 -->
+<div class="task-card" data-tag="sort" data-title="Слияние двух отсортированных массивов">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">25</div>
+    <div class="task-title">Задача 25. Слияние двух отсортированных массивов</div>
+    <div class="task-tag sort">Сортировка</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Объедините два отсортированных массива в один отсортированный.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(arr1: list[int], arr2: list[int]) -> list[int]:
+    res = []
+    i = j = 0
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] <= arr2[j]:
+            res.append(arr1[i]); i += 1
+        else:
+            res.append(arr2[j]); j += 1
+    res.extend(arr1[i:])
+    res.extend(arr2[j:])
+    return res</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 26 -->
+<div class="task-card" data-tag="sort" data-title="Сортировка слиянием">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">26</div>
+    <div class="task-title">Задача 26. Сортировка слиянием</div>
+    <div class="task-tag sort">Сортировка</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Отсортируйте массив алгоритмом Merge Sort.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return nums
+    mid = len(nums) // 2
+    left = solution(nums[:mid])
+    right = solution(nums[mid:])
+    res = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            res.append(left[i]); i += 1
+        else:
+            res.append(right[j]); j += 1
+    res.extend(left[i:]); res.extend(right[j:])
+    return res</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 27 -->
+<div class="task-card" data-tag="sort" data-title="Быстрая сортировка">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">27</div>
+    <div class="task-title">Задача 27. Быстрая сортировка</div>
+    <div class="task-tag sort">Сортировка</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Отсортируйте массив алгоритмом Quick Sort.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return nums
+    pivot = nums[len(nums) // 2]
+    left  = [x for x in nums if x < pivot]
+    mid   = [x for x in nums if x == pivot]
+    right = [x for x in nums if x > pivot]
+    return solution(left) + mid + solution(right)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 28 -->
+<div class="task-card" data-tag="sort" data-title="Пирамидальная сортировка">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">28</div>
+    <div class="task-title">Задача 28. Пирамидальная сортировка</div>
+    <div class="task-tag sort">Сортировка</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Отсортируйте массив алгоритмом Heap Sort.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(nums: list[int]) -> list[int]:
+    n = len(nums)
+    def heapify(arr, n, i):
+        largest = i
+        l, r = 2*i+1, 2*i+2
+        if l < n and arr[l] > arr[largest]: largest = l
+        if r < n and arr[r] > arr[largest]: largest = r
+        if largest != i:
+            arr[i], arr[largest] = arr[largest], arr[i]
+            heapify(arr, n, largest)
+    arr = nums[:]
+    for i in range(n//2 - 1, -1, -1):
+        heapify(arr, n, i)
+    for i in range(n-1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+    return arr</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 29 -->
+<div class="task-card" data-tag="graphs" data-title="Список смежности из рёбер">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">29</div>
+    <div class="task-title">Задача 29. Список смежности из рёбер</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте список смежности неориентированного графа из списка рёбер.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> dict:
+    g = {i: [] for i in range(n)}
+    for u, v in edges:
+        g[u].append(v)
+        g[v].append(u)
+    return g</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 30 -->
+<div class="task-card" data-tag="graphs" data-title="Матрица смежности из списка рёбер">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">30</div>
+    <div class="task-title">Задача 30. Матрица смежности из списка рёбер</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте матрицу смежности неориентированного графа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> list[list[int]]:
+    mat = [[0]*n for _ in range(n)]
+    for u, v in edges:
+        mat[u][v] = mat[v][u] = 1
+    return mat</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 31 -->
+<div class="task-card" data-tag="graphs" data-title="Список рёбер из матрицы смежности">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">31</div>
+    <div class="task-title">Задача 31. Список рёбер из матрицы смежности</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте список рёбер неориентированного графа из матрицы смежности.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, adj: list[list[int]]) -> list[tuple]:
+    edges = []
+    for i in range(n):
+        for j in range(i+1, n):
+            if adj[i][j]:
+                edges.append((i, j))
+    return edges</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 32 -->
+<div class="task-card" data-tag="graphs" data-title="Список смежности ориентированного графа">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">32</div>
+    <div class="task-title">Задача 32. Список смежности ориентированного графа</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте список смежности ориентированного графа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> dict:
+    g = {i: [] for i in range(n)}
+    for u, v in edges:
+        g[u].append(v)
+    return g</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 33 -->
+<div class="task-card" data-tag="graphs" data-title="Список смежности взвешенного графа">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">33</div>
+    <div class="task-title">Задача 33. Список смежности взвешенного графа</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте список смежности неориентированного взвешенного графа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> dict:
+    g = {i: [] for i in range(n)}
+    for u, v, w in edges:
+        g[u].append((v, w))
+        g[v].append((u, w))
+    return g</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 34 -->
+<div class="task-card" data-tag="graphs" data-title="Матрица инцидентности из списка рёбер">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">34</div>
+    <div class="task-title">Задача 34. Матрица инцидентности из списка рёбер</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте матрицу инцидентности неориентированного графа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> list[list[int]]:
+    m = len(edges)
+    if m == 0:
+        return []
+    mat = [[0]*m for _ in range(n)]
+    for j, (u, v) in enumerate(edges):
+        mat[u][j] = 1
+        mat[v][j] = 1
+    return mat</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 35 -->
+<div class="task-card" data-tag="graphs" data-title="DFS обход графа">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">35</div>
+    <div class="task-title">Задача 35. DFS обход графа</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Выполните обход графа в глубину (DFS), верните список вершин в порядке посещения.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(graph: dict, start: int) -> list[int]:
+    visited = []
+    seen = set()
+    stack = [start]
+    while stack:
+        v = stack.pop()
+        if v in seen:
+            continue
+        seen.add(v)
+        visited.append(v)
+        for nb in reversed(graph[v]):
+            if nb not in seen:
+                stack.append(nb)
+    return visited</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 36 -->
+<div class="task-card" data-tag="graphs" data-title="Компоненты связности">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">36</div>
+    <div class="task-title">Задача 36. Компоненты связности</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите все компоненты связности неориентированного графа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(graph: dict, n: int) -> list[list[int]]:
+    visited = set()
+    components = []
+    def dfs(v, comp):
+        visited.add(v)
+        comp.append(v)
+        for nb in graph[v]:
+            if nb not in visited:
+                dfs(nb, comp)
+    for v in range(n):
+        if v not in visited:
+            comp = []
+            dfs(v, comp)
+            components.append(comp)
+    return components</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 37 -->
+<div class="task-card" data-tag="graphs" data-title="Топологическая сортировка">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">37</div>
+    <div class="task-title">Задача 37. Топологическая сортировка</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Выполните топологическую сортировку вершин DAG (алгоритм Кана).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+def solution(graph: dict, n: int) -> list[int]:
+    indegree = [0] * n
+    for u in graph:
+        for v in graph[u]:
+            indegree[v] += 1
+    q = deque(v for v in range(n) if indegree[v] == 0)
+    order = []
+    while q:
+        v = q.popleft()
+        order.append(v)
+        for nb in graph[v]:
+            indegree[nb] -= 1
+            if indegree[nb] == 0:
+                q.append(nb)
+    return order</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 38 -->
+<div class="task-card" data-tag="graphs" data-title="Проверка графа на ацикличность">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">38</div>
+    <div class="task-title">Задача 38. Проверка графа на ацикличность</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Определите, является ли ориентированный граф ациклическим (DAG).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(graph: dict, n: int) -> bool:
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = [WHITE] * n
+    def dfs(v):
+        color[v] = GRAY
+        for nb in graph[v]:
+            if color[nb] == GRAY:
+                return False
+            if color[nb] == WHITE and not dfs(nb):
+                return False
+        color[v] = BLACK
+        return True
+    return all(dfs(v) for v in range(n) if color[v] == WHITE)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 39 -->
+<div class="task-card" data-tag="graphs" data-title="BFS обход графа">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">39</div>
+    <div class="task-title">Задача 39. BFS обход графа</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Выполните обход графа в ширину (BFS), верните список вершин в порядке посещения.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+def solution(graph: dict, start: int) -> list[int]:
+    visited = [start]
+    seen = {start}
+    q = deque([start])
+    while q:
+        v = q.popleft()
+        for nb in graph[v]:
+            if nb not in seen:
+                seen.add(nb)
+                visited.append(nb)
+                q.append(nb)
+    return visited</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 40 -->
+<div class="task-card" data-tag="graphs" data-title="Кратчайший путь в невзвешенном графе">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">40</div>
+    <div class="task-title">Задача 40. Кратчайший путь в невзвешенном графе</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите кратчайший путь между вершинами start и end (BFS).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+def solution(graph: dict, start: int, end: int) -> list[int]:
+    prev = {start: None}
+    q = deque([start])
+    while q:
+        v = q.popleft()
+        if v == end:
+            path = []
+            while v is not None:
+                path.append(v)
+                v = prev[v]
+            return path[::-1]
+        for nb in graph[v]:
+            if nb not in prev:
+                prev[nb] = v
+                q.append(nb)
+    return []</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 41 -->
+<div class="task-card" data-tag="graphs" data-title="MST алгоритм Прима">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">41</div>
+    <div class="task-title">Задача 41. MST алгоритм Прима</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите сумму весов минимального остовного дерева алгоритмом Прима.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import heapq
+
+def solution(n: int, graph: dict) -> int:
+    visited = set([0])
+    heap = [(w, v) for v, w in graph[0]]
+    heapq.heapify(heap)
+    total = 0
+    while heap:
+        w, v = heapq.heappop(heap)
+        if v in visited:
+            continue
+        visited.add(v)
+        total += w
+        for nb, nw in graph[v]:
+            if nb not in visited:
+                heapq.heappush(heap, (nw, nb))
+    return total</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 42 -->
+<div class="task-card" data-tag="graphs" data-title="Алгоритм Дейкстры">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">42</div>
+    <div class="task-title">Задача 42. Алгоритм Дейкстры</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите кратчайшие расстояния от start до всех вершин (неотрицательные веса).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import heapq
+
+def solution(n: int, graph: dict, start: int) -> list[int]:
+    INF = float('inf')
+    dist = [INF] * n
+    dist[start] = 0
+    heap = [(0, start)]
+    while heap:
+        d, v = heapq.heappop(heap)
+        if d > dist[v]:
+            continue
+        for nb, w in graph[v]:
+            nd = d + w
+            if nd < dist[nb]:
+                dist[nb] = nd
+                heapq.heappush(heap, (nd, nb))
+    return dist</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 43 -->
+<div class="task-card" data-tag="graphs" data-title="Алгоритм Беллмана-Форда">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">43</div>
+    <div class="task-title">Задача 43. Алгоритм Беллмана-Форда</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Кратчайшие пути от start с возможными отрицательными рёбрами. None при отрицательном цикле.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple], start: int):
+    INF = float('inf')
+    dist = [INF] * n
+    dist[start] = 0
+    for _ in range(n - 1):
+        for u, v, w in edges:
+            if dist[u] != INF and dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+    for u, v, w in edges:
+        if dist[u] != INF and dist[u] + w < dist[v]:
+            return None
+    return dist</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 44 -->
+<div class="task-card" data-tag="graphs" data-title="Алгоритм Флойда-Уоршелла">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">44</div>
+    <div class="task-title">Задача 44. Алгоритм Флойда-Уоршелла</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите кратчайшие расстояния между всеми парами вершин.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(adj: list[list[float]]) -> list[list[float]]:
+    n = len(adj)
+    dist = [row[:] for row in adj]
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if dist[i][k] + dist[k][j] < dist[i][j]:
+                    dist[i][j] = dist[i][k] + dist[k][j]
+    return dist</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 45 -->
+<div class="task-card" data-tag="graphs" data-title="Проверка цикла отрицательного веса">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">45</div>
+    <div class="task-title">Задача 45. Проверка цикла отрицательного веса</div>
+    <div class="task-tag graphs">Графы</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Определите, содержит ли граф цикл отрицательного веса (Беллман-Форд).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int, edges: list[tuple]) -> bool:
+    dist = [0] * n
+    for _ in range(n - 1):
+        for u, v, w in edges:
+            if dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+    for u, v, w in edges:
+        if dist[u] + w < dist[v]:
+            return True
+    return False</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 46 -->
+<div class="task-card" data-tag="trees" data-title="Прямой обход дерева Preorder">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">46</div>
+    <div class="task-title">Задача 46. Прямой обход дерева (Preorder)</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Прямой обход бинарного дерева: корень → левый → правый.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> list[int]:
+    if not root:
+        return []
+    return [root.val] + solution(root.left) + solution(root.right)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 47 -->
+<div class="task-card" data-tag="trees" data-title="Центрированный обход Inorder">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">47</div>
+    <div class="task-title">Задача 47. Центрированный обход дерева (Inorder)</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Центрированный обход бинарного дерева: левый → корень → правый.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> list[int]:
+    if not root:
+        return []
+    return solution(root.left) + [root.val] + solution(root.right)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 48 -->
+<div class="task-card" data-tag="trees" data-title="Обратный обход Postorder">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">48</div>
+    <div class="task-title">Задача 48. Обратный обход дерева (Postorder)</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Обратный обход бинарного дерева: левый → правый → корень.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> list[int]:
+    if not root:
+        return []
+    return solution(root.left) + solution(root.right) + [root.val]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 49 -->
+<div class="task-card" data-tag="trees" data-title="Уровневый обход дерева BFS">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">49</div>
+    <div class="task-title">Задача 49. Уровневый обход дерева (BFS)</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Обход бинарного дерева по уровням (BFS), слева направо.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+def solution(root) -> list[int]:
+    if not root:
+        return []
+    res = []
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        res.append(node.val)
+        if node.left:  q.append(node.left)
+        if node.right: q.append(node.right)
+    return res</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 50 -->
+<div class="task-card" data-tag="trees" data-title="Высота дерева">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">50</div>
+    <div class="task-title">Задача 50. Высота дерева</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите высоту бинарного дерева — количество узлов на самом длинном пути от корня до листа.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> int:
+    if not root:
+        return 0
+    return 1 + max(solution(root.left), solution(root.right))</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 51 -->
+<div class="task-card" data-tag="trees" data-title="Ширина дерева">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">51</div>
+    <div class="task-title">Задача 51. Ширина дерева</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите максимальное количество узлов на одном уровне бинарного дерева.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">from collections import deque
+
+def solution(root) -> int:
+    if not root:
+        return 0
+    max_w = 0
+    q = deque([root])
+    while q:
+        max_w = max(max_w, len(q))
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left:  q.append(node.left)
+            if node.right: q.append(node.right)
+    return max_w</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 52 -->
+<div class="task-card" data-tag="trees" data-title="Проверка на сбалансированность">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">52</div>
+    <div class="task-title">Задача 52. Проверка на сбалансированность</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Определите, является ли бинарное дерево сбалансированным (разница высот ≤ 1 для каждого узла).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> bool:
+    def height(node):
+        if not node:
+            return 0
+        lh = height(node.left)
+        if lh == -1: return -1
+        rh = height(node.right)
+        if rh == -1: return -1
+        if abs(lh - rh) > 1: return -1
+        return 1 + max(lh, rh)
+    return height(root) != -1</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 53 -->
+<div class="task-card" data-tag="trees" data-title="Проверка на бинарное дерево поиска">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">53</div>
+    <div class="task-title">Задача 53. Проверка на бинарное дерево поиска</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Определите, является ли бинарное дерево деревом поиска (BST).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> bool:
+    def check(node, lo, hi):
+        if not node:
+            return True
+        if not (lo < node.val < hi):
+            return False
+        return check(node.left, lo, node.val) and check(node.right, node.val, hi)
+    return check(root, float('-inf'), float('inf'))</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 54 -->
+<div class="task-card" data-tag="trees" data-title="Поиск в BST">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">54</div>
+    <div class="task-title">Задача 54. Поиск в BST</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите узел с заданным значением в бинарном дереве поиска.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root, target: int) -> bool:
+    while root:
+        if target == root.val:
+            return True
+        elif target < root.val:
+            root = root.left
+        else:
+            root = root.right
+    return False</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 55 -->
+<div class="task-card" data-tag="trees" data-title="Тупиковые узлы листья">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">55</div>
+    <div class="task-title">Задача 55. Тупиковые узлы (листья)</div>
+    <div class="task-tag trees">Деревья</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите количество листьев бинарного дерева (узлов без потомков).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(root) -> int:
+    if not root:
+        return 0
+    if not root.left and not root.right:
+        return 1
+    return solution(root.left) + solution(root.right)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 56 -->
+<div class="task-card" data-tag="greedy" data-title="Выбор интервалов">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">56</div>
+    <div class="task-title">Задача 56. Выбор интервалов</div>
+    <div class="task-tag greedy">Жадный</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите максимальное количество непересекающихся интервалов времени.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(intervals: list[tuple]) -> int:
+    if not intervals:
+        return 0
+    intervals.sort(key=lambda x: x[1])
+    count = 1
+    end = intervals[0][1]
+    for s, e in intervals[1:]:
+        if s >= end:
+            count += 1
+            end = e
+    return count</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 57 -->
+<div class="task-card" data-tag="greedy" data-title="Алгоритм Хаффмана">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">57</div>
+    <div class="task-title">Задача 57. Алгоритм Хаффмана</div>
+    <div class="task-tag greedy">Жадный</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Постройте коды Хаффмана для символов с заданными частотами.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import heapq
+
+def solution(freqs: list[int]) -> dict[int, str]:
+    heap = [[f, [i, '']] for i, f in enumerate(freqs)]
+    heapq.heapify(heap)
+    while len(heap) > 1:
+        lo = heapq.heappop(heap)
+        hi = heapq.heappop(heap)
+        for pair in lo[1:]: pair[1] = '0' + pair[1]
+        for pair in hi[1:]: pair[1] = '1' + pair[1]
+        heapq.heappush(heap, [lo[0] + hi[0]] + lo[1:] + hi[1:])
+    codes = sorted(heapq.heappop(heap)[1:], key=lambda x: x[0])
+    return {idx: code for idx, code in codes}</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 58 -->
+<div class="task-card" data-tag="greedy" data-title="Соединение кабелей">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">58</div>
+    <div class="task-title">Задача 58. Соединение кабелей</div>
+    <div class="task-tag greedy">Жадный</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите минимальную суммарную стоимость объединения всех кабелей в один.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import heapq
+
+def solution(ropes: list[int]) -> int:
+    if len(ropes) <= 1:
+        return 0
+    heapq.heapify(ropes)
+    total = 0
+    while len(ropes) > 1:
+        a = heapq.heappop(ropes)
+        b = heapq.heappop(ropes)
+        total += a + b
+        heapq.heappush(ropes, a + b)
+    return total</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 59 -->
+<div class="task-card" data-tag="dp" data-title="Числа Фибоначчи">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">59</div>
+    <div class="task-title">Задача 59. Числа Фибоначчи</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите n-е число Фибоначчи. F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int) -> int:
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 60 -->
+<div class="task-card" data-tag="dp" data-title="Лестница">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">60</div>
+    <div class="task-title">Задача 60. Лестница</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите количество маршрутов с вершины лестницы на землю при прыжках на 1, 2 или 3 ступеньки.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(n: int) -> int:
+    if n <= 0: return 0
+    dp = [0] * (n + 1)
+    dp[0] = 1
+    for i in range(1, n + 1):
+        dp[i] = dp[i-1]
+        if i >= 2: dp[i] += dp[i-2]
+        if i >= 3: dp[i] += dp[i-3]
+    return dp[n]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 61 -->
+<div class="task-card" data-tag="dp" data-title="Рюкзак 0/1">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">61</div>
+    <div class="task-title">Задача 61. Рюкзак 0/1</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите максимальную стоимость предметов в рюкзаке с заданной вместимостью.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(weights: list[int], values: list[int], capacity: int) -> int:
+    n = len(weights)
+    dp = [0] * (capacity + 1)
+    for i in range(n):
+        for c in range(capacity, weights[i] - 1, -1):
+            dp[c] = max(dp[c], dp[c - weights[i]] + values[i])
+    return dp[capacity]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 62 -->
+<div class="task-card" data-tag="dp" data-title="LCS">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">62</div>
+    <div class="task-title">Задача 62. Наибольшая общая подпоследовательность (LCS)</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите длину наибольшей общей подпоследовательности двух строк.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(s1: str, s2: str) -> int:
+    m, n = len(s1), len(s2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if s1[i-1] == s2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1
+            else:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+    return dp[m][n]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 63 -->
+<div class="task-card" data-tag="dp" data-title="Расстояние Левенштейна">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">63</div>
+    <div class="task-title">Задача 63. Расстояние Левенштейна</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите минимальное количество операций (вставка, удаление, замена) для превращения s1 в s2.</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">def solution(s1: str, s2: str) -> int:
+    m, n = len(s1), len(s2)
+    dp = list(range(n + 1))
+    for i in range(1, m + 1):
+        prev = dp[:]
+        dp[0] = i
+        for j in range(1, n + 1):
+            if s1[i-1] == s2[j-1]:
+                dp[j] = prev[j-1]
+            else:
+                dp[j] = 1 + min(prev[j], dp[j-1], prev[j-1])
+    return dp[n]</pre>
+    </div>
+  </div>
+</div>
+
+<!-- 64 -->
+<div class="task-card" data-tag="dp" data-title="LIS">
+  <div class="task-header" onclick="toggleCard(this)">
+    <div class="task-num">64</div>
+    <div class="task-title">Задача 64. Наибольшая возрастающая подпоследовательность (LIS)</div>
+    <div class="task-tag dp">Динамика</div>
+    <div class="task-toggle">▼</div>
+  </div>
+  <div class="task-body">
+    <div class="task-desc">Найдите длину наибольшей строго возрастающей подпоследовательности (бинарный поиск, O(n log n)).</div>
+    <div class="code-wrap">
+      <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+      <pre class="code-block">import bisect
+
+def solution(nums: list[int]) -> int:
+    tails = []
+    for x in nums:
+        pos = bisect.bisect_left(tails, x)
+        if pos == len(tails):
+            tails.append(x)
+        else:
+            tails[pos] = x
+    return len(tails)</pre>
+    </div>
+  </div>
+</div>
+
+    </div><!-- /tasks-container -->
+  </main>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Sirius LMS</h4>
+      <p>Цифровая образовательная платформа<br>Университета «Сириус»</p>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <p>Техническая поддержка</p>
+      <a href="#">moodlesupport@siriusuniversity.ru</a>
+    </div>
+    <div class="footer-col">
+      <h4>АНОО ВО «Университет «Сириус»</h4>
+      <a href="#">Сайт университета</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2019–2025 Университет «Сириус»</div>
+</footer>
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Toggle card ──
+function toggleCard(header) {
+  const card = header.closest('.task-card');
+  card.classList.toggle('open');
+}
+
+// ── Copy code ──
+let copiedCount = 0;
+const copiedTasks = new Set();
+
+function copyCode(btn) {
+  const pre = btn.nextElementSibling;
+  navigator.clipboard.writeText(pre.textContent).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Копировать';
+      btn.classList.remove('copied');
+    }, 2000);
+    const card = btn.closest('.task-card');
+    const num = card.querySelector('.task-num').textContent;
+    if (!copiedTasks.has(num)) {
+      copiedTasks.add(num);
+      copiedCount++;
+      document.getElementById('copied-count').textContent = copiedCount;
+      document.getElementById('progress-bar').style.width = (copiedCount / 64 * 100) + '%';
+    }
+  });
+}
+
+// ── Filter by tag ──
+function filterByTag(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.task-card').forEach(card => {
+    card.classList.toggle('hidden', tag !== 'all' && card.dataset.tag !== tag);
+  });
+}
+
+// ── Filter by search ──
+function filterBySearch(q) {
+  const lq = q.toLowerCase();
+  document.querySelectorAll('.task-card').forEach(card => {
+    const title = card.dataset.title.toLowerCase();
+    const num = card.querySelector('.task-num').textContent;
+    card.classList.toggle('hidden', !title.includes(lq) && !num.includes(lq));
+  });
+  if (q) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  }
+}
+
+// ── Scroll-to-top ──
+const scrollBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('visible', window.scrollY > 300);
+});
+
+// ── Keyboard shortcut: open all / close all ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.task-card.open').forEach(c => c.classList.remove('open'));
+  }
+});
+</script>
+</body>
+</html>
